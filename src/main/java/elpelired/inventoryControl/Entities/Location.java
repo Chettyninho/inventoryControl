@@ -18,4 +18,51 @@ public class Location {
     @OneToMany(mappedBy = "location")
     List<Box> cajas;
 
+
+    //getters && setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getNombreAlmacen() {
+        return nombreAlmacen;
+    }
+
+    public void setNombreAlmacen(String nombreAlmacen) {
+        this.nombreAlmacen = nombreAlmacen;
+    }
+
+    public String getCiudad() {
+        return ciudad;
+    }
+
+    public void setCiudad(String ciudad) {
+        this.ciudad = ciudad;
+    }
+
+    public String getPais() {
+        return pais;
+    }
+
+    public void setPais(String pais) {
+        this.pais = pais;
+    }
+
+    public List<Box> getCajas() {
+        return cajas;
+    }
+
+    public void setCajas(List<Box> cajas) {
+        this.cajas = cajas;
+    }
+
+    @Override
+    public String toString(){
+        return "Nombre Almacen: " + this.nombreAlmacen + ". Ciudad: " + this.ciudad + ". País: " + this.pais;
+    }
+
 }

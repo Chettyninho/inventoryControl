@@ -20,4 +20,37 @@ public class ObjectBox {
     private Box box;
 
     private LocalDate fechaCreacion;
+
+    //Getter && Setter
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Objeto getObject() {
+        return object;
+    }
+
+    public void setObject(Objeto object) {
+        this.object = object;
+    }
+
+    public Box getBox() {
+        return box;
+    }
+
+    public void setBox(Box box) {
+        this.box = box;
+    }
+
+    public LocalDate getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDate fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
 }
