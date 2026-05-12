@@ -1,42 +1,53 @@
-*{
+/* =========================
+   PALETA DE COLORES
+========================= */
+:root {
+    --beige: #eef4d4;
+    --tea-green: #daefb3;
+    --sweet-salmon: #ea9e8d;
+    --raspberry: #d64550;
+    --jet-black: #1c2826;
+}
+
+/* =========================
+   BASE
+========================= */
+* {
     box-sizing: border-box;
 }
 
-header{
-    width: 100%;
-    padding: 20px;
-}
-
-body{
+body {
     margin: 5px;
     font-family: Arial, sans-serif;
+    background-color: var(--beige);
+    color: var(--jet-black);
 }
 
-footer {
-    background-color: #f1f1f1;
-    text-align: center;
+/* =========================
+   HEADER
+========================= */
+header {
     width: 100%;
-    justify-content: center;
     padding: 20px;
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    background-color: var(--jet-black);
+    color: var(--beige);
 }
 
-h1{
-    margin-bottom: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: center;
-}
-
-h2{
+h1 {
+    margin-bottom: 20px;
     display: flex;
     justify-content: center;
-    align-content: center;
 }
 
+h2 {
+    display: flex;
+    justify-content: center;
+    color: var(--tea-green);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
 .mainContainer {
     display: flex;
     flex-direction: column;
@@ -46,18 +57,27 @@ h2{
     padding: 20px;
 }
 
+/* =========================
+   DESCRIPCIÓN
+========================= */
 .mainDescription {
     max-width: 900px;
     margin-bottom: 30px;
     font-size: 18px;
     line-height: 1.5;
+    background-color: var(--tea-green);
+    padding: 20px;
+    border-radius: 10px;
 }
 
+/* =========================
+   BOTÓN PRINCIPAL
+========================= */
 .primary-button button {
-    background-color: #4CAF50;
-    color: white;
+    background-color: var(--raspberry);
+    color: var(--beige);
     padding: 15px 32px;
-    font-size: 38px;
+    font-size: 24px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -65,5 +85,67 @@ h2{
 }
 
 .primary-button button:hover {
-    background-color: #45a049;
+    background-color: var(--sweet-salmon);
+}
+
+/* =========================
+   BOTÓN SECUNDARIO
+========================= */
+
+
+/* =========================
+   TARJETAS
+========================= */
+.showWarehouses {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.warehouseCard {
+    background-color: var(--tea-green);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.warehouseCard:hover {
+    transform: translateY(-5px);
+    background-color: var(--sweet-salmon);
+    color: var(--jet-black);
+}
+
+#image-AddWarehouse{
+    max-width: 30px;
+}
+
+@media (max-width: 1024px) {
+    .warehouseContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .warehouseContainer {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: var(--jet-black);
+    color: var(--beige);
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
 }

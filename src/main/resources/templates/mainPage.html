@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Control</title>
+    <link rel="stylesheet" href="/css/mainStyle.css">
+</head>
+<header>
+    <h1>Inventory Control System</h1>
+    <h2> Warehouse Management </h2>
+</header>
+<body>
+    <div class="mainContainer">
+        <div class="mainDescription">
+            <p>Welcome to the Inventory Control System. This application allows you to manage your inventory efficiently and effectively. You can add, update, and track your inventory items with ease.</p>
+            <p>Use the navigation menu to access different features of our Inventory Control System.</p>
+        </div>
+            <div class="showWarehouses">
+                <div class="warehouseCard" id="card-add-wareouse" onclick="createWarehouse()">
+                    <h3>Add new Warehouse</h3>
+                    <a><img id="image-AddWarehouse" src="/images/add.png"></a>
+                </div>
+                <div class="warehouseCard" th:each="warehouse : ${warehouses}">
+                    <h4 th:text="${warehouse.nombreAlmacen}"></h4>
+                <p>
+                    Location:
+                    <span th:text="${warehouse.ciudad}"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+<script src="/javascript/main.js"></script>
+</body>
+<footer>
+    <p>&copy; 2026 Inventory Control System. All rights reserved.</p>
+</footer>
+</html>
