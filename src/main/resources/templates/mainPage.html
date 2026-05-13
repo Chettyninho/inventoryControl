@@ -16,15 +16,14 @@
             <p>Welcome to the Inventory Control System. This application allows you to manage your inventory efficiently and effectively. You can add, update, and track your inventory items with ease.</p>
             <p>Use the navigation menu to access different features of our Inventory Control System.</p>
         </div>
-            <div class="showWarehouses">
-                <div class="warehouseCard" id="card-add-wareouse" onclick="createWarehouse()">
-                    <h3>Add new Warehouse</h3>
-                    <a><img id="image-AddWarehouse" src="/images/add.png"></a>
-                </div>
-                <div class="warehouseCard" th:each="warehouse : ${warehouses}">
-                    <h4 th:text="${warehouse.nombreAlmacen}"></h4>
-                <p>
-                    Location:
+        <div class="showWarehouses" id="warehouseContainer">
+            <div class="warehouseCard" id="card-add-wareouse" onclick="createWarehouse()">
+                <h3>Add new Warehouse</h3>
+                <a><img id="image-AddWarehouse" src="/images/add.png"></a>
+            </div>
+            <div class="warehouseCard" th:each="warehouse : ${warehouses}">
+                <h4 th:text="${warehouse.nombreAlmacen}"></h4>
+                <p>Location:
                     <span th:text="${warehouse.ciudad}"></span>
                 </p>
             </div>
