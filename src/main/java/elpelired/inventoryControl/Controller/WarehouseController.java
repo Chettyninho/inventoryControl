@@ -2,6 +2,7 @@ package elpelired.inventoryControl.Controller;
 
 import elpelired.inventoryControl.Entities.Location;
 import elpelired.inventoryControl.Service.WarehouseServices;
+import jakarta.validation.Valid;
 import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,9 +30,10 @@ public class WarehouseController {
 
         return "mainPage";
     }
-    @PostMapping("/api/wh")
+
+    @PostMapping("/warehouses/api")
     @ResponseBody
-    public Location create(@RequestBody Location location){
+    public Location create(@Valid @RequestBody Location location){
         return warehouseServices.saveWarehouse(location);
     }
 }

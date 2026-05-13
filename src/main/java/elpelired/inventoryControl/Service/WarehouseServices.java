@@ -15,13 +15,12 @@ public class WarehouseServices {
     public List<Location> listWarehosues(){
         List<Location> WarehousesList = whRepository.findAll();
 
-        for(Location l : WarehousesList){
-            System.out.println("locacionee:" + l.toString());
-        }
         return WarehousesList;
     }
 
     public Location saveWarehouse(Location location) {
+
+
         return whRepository.save(location);
     }
 }

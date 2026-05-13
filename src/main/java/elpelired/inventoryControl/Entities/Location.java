@@ -1,7 +1,7 @@
 package elpelired.inventoryControl.Entities;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.Pattern;
 import java.util.List;
 
 @Entity
@@ -11,8 +11,11 @@ public class Location {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    @Pattern( regexp = "^[\\p{L}0-9\\s-]{3,100}$", message = "Nombre inválido")
     private String nombreAlmacen;
+    @Pattern( regexp = "^[\\p{L}0-9\\s-]{3,50}$", message = "Ciudad inválida")
     private String ciudad;
+    @Pattern( regexp = "^[\\p{L}0-9\\s-]{3,50}$", message = "País inválido")
     private String pais;
 
     @OneToMany(mappedBy = "location")
