@@ -11,19 +11,31 @@ function crearModal(){
     const modal = document.createElement("div");
 
     modal.id = "warehouseModal";
-
     modal.innerHTML = `
-        <div class="modalContent">
-            <h2>Nuevo almacén</h2>
-            <input id="nombreAlmacen" placeholder="Nombre">
-            <input id="ciudad" placeholder="Ciudad">
-            <input id="pais" placeholder="País">
-            <button onclick="guardarWarehouse()">
-                Guardar
-            </button>
-            <button onclick="borrarModal()">
-                Cancelar
-            </button>
+        <div class="modalContainer">
+            <div class="modalContent">
+                <h2>Nuevo almacén</h2>
+                <label class="label-modal-createWarehouse">
+                    Nombre del almacén:
+                    <input id="nombreAlmacen" placeholder="Nombre">
+                </label><br>
+                <label class="label-modal-createWarehouse">
+                    Ciudad:
+                    <input id="ciudad" placeholder="Ciudad">
+                </label><br>
+                <label class="label-modal-createWarehouse">
+                    País:
+                    <input id="pais" placeholder="País">
+                </label><br>
+                <div class="modal-buttonsContainer">
+                    <button onclick="guardarWarehouse()">
+                        Guardar
+                    </button>
+                    <button onclick="borrarModal()">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
         </div>
     `;
 
