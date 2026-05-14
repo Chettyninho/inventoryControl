@@ -1,5 +1,6 @@
 package elpelired.inventoryControl.Service;
 
+import elpelired.inventoryControl.Entities.Box;
 import elpelired.inventoryControl.Entities.Location;
 import elpelired.inventoryControl.Repository.WarehousesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,14 +14,16 @@ public class WarehouseServices {
     WarehousesRepository whRepository;
 
     public List<Location> listWarehosues(){
-        List<Location> WarehousesList = whRepository.findAll();
 
-        return WarehousesList;
+        return whRepository.findAll();
     }
 
     public Location saveWarehouse(Location location) {
 
-
         return whRepository.save(location);
+    }
+
+    public List<Box> listBoxinWarehouses(int id_warehouse) {
+        return whRepository.findAllById(id_warehouse);
     }
 }
