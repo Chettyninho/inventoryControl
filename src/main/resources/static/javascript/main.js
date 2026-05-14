@@ -1,11 +1,5 @@
 function createWarehouse(){
-    //1.CrearModal
     crearModal();
-    //2.EnviarJson
-        //devolvera un promise en un tiempo límie, si no se devuelve saltará error.
-        //let location =  await envarJson();
-    //3.Añadir al DOM la card nueva
-    //4.Desacer y borrar modal del DOM
 }
 function crearModal(){
     const modal = document.createElement("div");
@@ -120,8 +114,46 @@ function addWarehouseCard(warehouse){
 function borrarModal(){
     const modal =
         document.getElementById("warehouseModal");
+    const modalNewBox =
+        document.getElementById("warehouseModal_newBox");
     if(modal){
         modal.remove();
     }
+    if (modalNewBox){
+        modalNewBox.remove();
+    }
 }
 
+
+
+//JS DE WHAREHOUSE (LISTAR CAJAS DE UN ALMACÉN)
+function createNewBox(){
+    crearModalNewBox();
+}
+
+function createNewBox(){
+    const modalNewBox = document.createElement("div");
+
+    modalNewBox.id = "warehouseModal_newBox";
+    modalNewBox.innerHTML = `
+        <div class="modalContainer">
+            <div class="modalContent">
+                <h2>Nuevo almacén</h2>
+                <label class="label-modal-createWarehouse">
+                    Dale un nombre a tu caja...
+                    <input id="nombreBox-create" placeholder="Nombre" type="text" maxlength="50">
+                </label><br>
+                <div class="modal-buttonsContainer">
+                    <button onclick="guardarWarehouse()">
+                        Guardar
+                    </button>
+                    <button onclick="borrarModal()">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modalNewBox);
+}
