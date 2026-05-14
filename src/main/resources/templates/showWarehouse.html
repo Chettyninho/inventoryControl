@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!--    <title th:text=${warehouse.nombreAlmacen}">Almacén_nombre</title>-->
+    <title>Almacén_nombre</title>
+    <link rel="stylesheet" href="/css/mainStyle.css">
+</head>
+<header>
+    <h1>Inventory Control System</h1>
+    <h2> Nombre del Almacén </h2>
+</header>
+<body>
+    <div class="mainContainer">
+        <div class="mainDescription">
+            <p>Here you could check your inventory or add new item!!</p>
+            <p>Explore the interface and tell us your experience!!</p>
+        </div>
+        <div class="showWarehouses" id="warehouseContainer">
+            <div class="warehouseCard" id="card-add-box" onclick="createNewBox()">
+                <h3>Add new Box</h3>
+                <a><img id="image-AddWarehouse" src="/images/add.png"></a>
+            </div>
+<!--            <div class="warehouseCard" th:each="boxList : ${box}">-->
+            <div class="warehouseCard" >
+<!--                <h4 th:text="${box.nombre}"></h4>-->
+                <h4 >Nombre</h4>
+                <p>Location:
+<!--                    <span th:text="${box.ciudad}"></span>-->
+                    <span>Loqiesea</span>
+                </p>
+            </div>
+        </div>
+    </div>
+<script src="/javascript/main.js"></script>
+</body>
+<footer>
+    <p>&copy; 2026 Inventory Control System. All rights reserved.</p>
+</footer>
+</html>

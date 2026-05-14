@@ -21,12 +21,15 @@
                 <h3>Add new Warehouse</h3>
                 <a><img id="image-AddWarehouse" src="/images/add.png"></a>
             </div>
-            <div class="warehouseCard" th:each="warehouse : ${warehouses}">
+            <a th:href="@{/warehouse/contain/{id_wh}(id_wh=${warehouse.id})}" th:each="warehouse : ${warehouses}"
+               class="warehouseCardLink">
+            <div class="warehouseCard">
                 <h4 th:text="${warehouse.nombreAlmacen}"></h4>
                 <p>Location:
                     <span th:text="${warehouse.ciudad}"></span>
                 </p>
             </div>
+            </a>
         </div>
     </div>
 
