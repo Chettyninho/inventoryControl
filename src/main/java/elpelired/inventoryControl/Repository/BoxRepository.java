@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface BoxRepository extends JpaRepository<Box,Long> {
-
+public interface BoxRepository  extends JpaRepository<Box, Long> {
+    List<Box> findByLocationId(int id);
 }

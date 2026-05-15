@@ -33,6 +33,13 @@ public class Box {
         this.nombre = nombre;
     }
 
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
+    }
 
 //    constructor
 
@@ -42,6 +49,11 @@ public class Box {
     public Box(int id, String nombre) {
         this.id = id;
         this.nombre = nombre;
+    }
+
+    public Box(String nombre, Location location) {
+        this.nombre = nombre;
+        this.location = location;
     }
 
 }
