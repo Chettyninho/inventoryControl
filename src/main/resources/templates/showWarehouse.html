@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-<!--    <title th:text=${warehouse.nombreAlmacen}">Almacén_nombre</title>-->
+    <title th:text="${warehouse.nombreAlmacen}"></title>
     <title>Almacén_nombre</title>
     <link rel="stylesheet" href="/css/mainStyle.css">
 </head>
 <header>
     <h1>Inventory Control System</h1>
-    <h2> Nombre del Almacén </h2>
+    <h2 th:text="${warehouse.nombreAlmacen}"></h2>
 </header>
 <body>
     <div class="mainContainer">
@@ -22,14 +21,11 @@
                 <h3>Add new Box</h3>
                 <a><img id="image-AddWarehouse" src="/images/add.png"></a>
             </div>
-<!--            <div class="warehouseCard" th:each="boxList : ${box}">-->
-            <div class="warehouseCard" >
-<!--                <h4 th:text="${box.nombre}"></h4>-->
-                <h4 >Nombre</h4>
-                <p>Location:
+            <div class="warehouseCard" th:each="box : ${boxInWarehouses}">
+                <h4 th:text="${box.nombre}"></h4>
+<!--                <p>Location:-->
 <!--                    <span th:text="${box.ciudad}"></span>-->
-                    <span>Loqiesea</span>
-                </p>
+<!--                </p>-->
             </div>
         </div>
     </div>
