@@ -77,11 +77,7 @@ async function guardarWarehouse(){
 
 function comprobarValoresInput(nombre, ciudad, pais){
 
-    const nombreOK =
-        nombre &&
-        nombre.trim().length >= 3 &&
-        nombre.trim().length <= 100 &&
-        /^[a-zA-Z0-9\s]+$/.test(nombre);
+    const nombreOK = comprobarNombre(nombre);
 
     const ciudadOK =
         ciudad &&
@@ -96,6 +92,12 @@ function comprobarValoresInput(nombre, ciudad, pais){
     return [nombreOK, ciudadOK, paisOK];
 }
 
+function comprobarNombre(nombre){
+    return nombre &&
+    nombre.trim().length >= 3 &&
+    nombre.trim().length <= 100 &&
+    /^[a-zA-Z0-9\s]+$/.test(nombre);
+}
 
 function addWarehouseCard(warehouse){
 
@@ -144,7 +146,7 @@ function createNewBox(){
                     <input id="nombreBox-create" placeholder="Nombre" type="text" maxlength="50">
                 </label><br>
                 <div class="modal-buttonsContainer">
-                    <button onclick="guardarWarehouse()">
+                    <button onclick="guardarBox()">
                         Guardar
                     </button>
                     <button onclick="borrarModal()">
@@ -156,4 +158,53 @@ function createNewBox(){
     `;
 
     document.body.appendChild(modalNewBox);
+}
+
+async function guardarBox(){
+    var valorNombreBox = document.getElementById("nombreBox-create").value;
+    var id_almacen = location.href.split("/").at(-1);
+    console.log(id_almacen);
+
+    if(comprobarNombre(valorNombreBox)){
+        const data = {
+            nombreCaja: valorNombreBox,
+            locationId: id_almacen
+        };
+
+        try{
+            const response = await fetch("/warehouses/box/api", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if(!response.ok){
+                throw new Error("Error creando caja");
+            }else{
+                const box = await response.json();
+                addBoxCard(box);
+                borrarModal();
+            }
+
+        }catch(error){
+            console.error(error);
+            alert("Error al crear caja");
+        }
+    }else{
+        alert("Revise los campos al crear su caja.");
+    }
+}
+function addBoxCard(box){
+
+    const container =
+        document.getElementById("warehouseContainer");
+    const card = document.createElement("div");
+    card.classList.add("warehouseCard");
+    card.innerHTML = `
+        <h4>${box.nombre}</h4>
+    `;
+
+    container.appendChild(card);
 }
