@@ -2,7 +2,6 @@ package elpelired.inventoryControl.Entities;
 
 import jakarta.persistence.*;
 
-import java.lang.Object;
 import java.time.LocalDate;
 
 @Entity
@@ -12,14 +11,16 @@ public class ObjectBox {
     private int id;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    private Objeto object;
+    @JoinColumn(name = "objeto_id")
+    private Objeto objeto;
 
     @ManyToOne
-    @JoinColumn(name = "rol_id")
+    @JoinColumn(name = "box_id")
     private Box box;
 
-    private LocalDate fechaCreacion;
+    private Integer cantidad;
+
+    private LocalDate fechaEntrada;
 
     //Getter && Setter
     public int getId() {
@@ -30,12 +31,12 @@ public class ObjectBox {
         this.id = id;
     }
 
-    public Objeto getObject() {
-        return object;
+    public Objeto getObjeto() {
+        return objeto;
     }
 
-    public void setObject(Objeto object) {
-        this.object = object;
+    public void setObjeto(Objeto objeto) {
+        this.objeto = objeto;
     }
 
     public Box getBox() {
@@ -46,11 +47,19 @@ public class ObjectBox {
         this.box = box;
     }
 
-    public LocalDate getFechaCreacion() {
-        return fechaCreacion;
+    public LocalDate getFechaEntrada() {
+        return fechaEntrada;
     }
 
-    public void setFechaCreacion(LocalDate fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
+    public Integer getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(Integer cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public void setFechaEntrada(LocalDate fechaEntrada) {
+        this.fechaEntrada = fechaEntrada;
     }
 }

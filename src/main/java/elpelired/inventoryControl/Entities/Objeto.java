@@ -2,6 +2,8 @@ package elpelired.inventoryControl.Entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name="Object")
 public class Objeto {
@@ -12,6 +14,9 @@ public class Objeto {
     private String nombre;
     private String descripcion;
     private float stockTotal;
+
+    @OneToMany(mappedBy = "objeto")
+    private List<ObjectBox> cajas;
 
     //getter and setter
     public int getId() {

@@ -2,6 +2,8 @@ package elpelired.inventoryControl.Entities;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name="Box")
 public class Box {
@@ -14,6 +16,11 @@ public class Box {
     @ManyToOne
     @JoinColumn(name = "location_id")
     private Location location;
+
+    private Integer cantidadTotal;
+
+    @OneToMany(mappedBy = "box")
+    private List<ObjectBox> objetos;
 
 //    getter & setter
 
@@ -31,6 +38,14 @@ public class Box {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public Integer getCantidadTotal() {
+        return cantidadTotal;
+    }
+
+    public void setCantidadTotal(Integer cantidadTotal) {
+        this.cantidadTotal = cantidadTotal;
     }
 
     public Location getLocation() {
