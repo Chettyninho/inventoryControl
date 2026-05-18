@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class WarehouseController {
@@ -38,9 +39,18 @@ public class WarehouseController {
     @GetMapping("/warehouse/contain/{id_wh}")
     public String warehouseContent(@PathVariable ("id_wh") int id_wh,  Model model){
         List<Box> boxList = warehouseServices.listBoxinWarehouses(id_wh);
-        Location locationActual= boxList.get(0).getLocation();
-        model.addAttribute("warehouse", locationActual);
-        model.addAttribute("boxInWarehouses", boxList);
+        Optional<Location> location = warehouseServices.findWhByID(id_wh);
+        if(location.isPresent()){
+            if(!boxList.isEmpty()){
+                Location locationActual= boxList.getFirst().getLocation();
+                model.addAttribute("warehouse", locationActual);
+                model.addAttribute("boxInWarehouses", boxList);
+            }else{
+                model.addAttribute("warehouse", location.get());
+                model.addAttribute("boxInWarehouses", boxList);
+            }
+        }
+
         return "showWarehouse";
     }
 
