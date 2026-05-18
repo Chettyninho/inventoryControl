@@ -17,11 +17,13 @@
 }
 
 body {
-    height: calc(100vh - 90px);
-    margin: 5px;
+    min-height: 100vh;
+    margin: 0;
     font-family: Arial, sans-serif;
     background-color: var(--beige);
     color: var(--jet-black);
+    display: flex;
+    flex-direction: column;
 }
 
 /* =========================
@@ -51,6 +53,10 @@ h2 {
 /* =========================
    MAIN CONTAINER
 ========================= */
+
+main {
+    flex: 1;
+}
 .mainContainer {
     display: flex;
     flex-direction: column;
@@ -230,6 +236,4 @@ footer {
     text-align: center;
     width: 100%;
     padding: 20px;
-    left: 0;
-    bottom: 0;
 }

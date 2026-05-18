@@ -6,11 +6,12 @@
     <title>Almacén_nombre</title>
     <link rel="stylesheet" href="/css/mainStyle.css">
 </head>
+<body>
 <header>
     <h1>Inventory Control System</h1>
-    <h2 th:text="${warehouse.nombreAlmacen}"></h2>
+    <h2 th:text="|${warehouse.nombreAlmacen} - ${warehouse.ciudad}|"></h2>
 </header>
-<body>
+<main>
     <div class="mainContainer">
         <div class="mainDescription">
             <p>Here you could check your inventory or add new item!!</p>
@@ -21,17 +22,30 @@
                 <h3>Add new Box</h3>
                 <a><img id="image-AddWarehouse" src="/images/add.png"></a>
             </div>
-            <div class="warehouseCard" th:each="box : ${boxInWarehouses}">
-                <h4 th:text="${box.nombre}"></h4>
-<!--                <p>Location:-->
-<!--                    <span th:text="${box.ciudad}"></span>-->
-<!--                </p>-->
-            </div>
+            <p th:if="${#lists.isEmpty(boxInWarehouses)}">
+                No existen cajas en este almacén.
+            </p>
+            <table id="condicionalLista" th:if="${not #lists.isEmpty(boxInWarehouses)}">
+                <a th:href="@{/warehouse/contain/{id_wh}(id_wh=${warehouse.id})}" th:each="warehouse : ${warehouses}"
+                   class="warehouseCardLink">
+                    <div class="warehouseCard" th:each="box : ${boxInWarehouses}">
+                        <span>
+                            <h4 th:text="${box.nombre}"></h4>
+                            <h3 th:text=""></h3>
+                        </span>
+                        <!--                <p>Items:-->
+                        <!--                    <span th:text="${box.ciudad}"></span>-->
+                        <!--                </p>-->
+                    </div>
+                </a>
+            </table>
         </div>
     </div>
-<script src="/javascript/main.js"></script>
-</body>
+</main>
 <footer>
     <p>&copy; 2026 Inventory Control System. All rights reserved.</p>
 </footer>
+<script src="/javascript/main.js"></script>
+</body>
+
 </html>
