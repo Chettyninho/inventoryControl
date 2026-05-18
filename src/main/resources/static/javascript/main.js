@@ -82,8 +82,7 @@ function comprobarValoresInput(nombre, ciudad, pais){
     const ciudadOK =
         ciudad &&
         ciudad.trim().length >= 2 &&
-        /^[a-zA-ZÀ-ÿ\s]+$/.test(ciudad);
-
+        /^[a-zA-ZÀ-ÿ\s]+$/.test(ciudad)
     const paisOK =
         pais &&
         pais.trim().length >= 2 &&
@@ -94,7 +93,6 @@ function comprobarValoresInput(nombre, ciudad, pais){
 
 function comprobarNombre(nombre){
     return nombre &&
-    nombre.trim().length >= 3 &&
     nombre.trim().length <= 100 &&
     /^[a-zA-Z0-9\s]+$/.test(nombre);
 }
@@ -103,11 +101,15 @@ function addWarehouseCard(warehouse){
 
     const container =
         document.getElementById("warehouseContainer");
-    const card = document.createElement("div");
-    card.classList.add("warehouseCard");
+
+    const card = document.createElement("a");
+    card.classList.add("warehouseCardLink");
+    card.href = `/warehouse/contain/${warehouse.id}`;
     card.innerHTML = `
-        <h4>${warehouse.nombreAlmacen}</h4>
-        <p>Location: <span>${warehouse.ciudad}</span></p>
+        <div class="warehouseCard">
+            <h4>${warehouse.nombreAlmacen}</h4>
+            <p>Location: <span>${warehouse.ciudad}</span></p>
+        </div>
     `;
 
     container.appendChild(card);
