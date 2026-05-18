@@ -8,6 +8,7 @@ import elpelired.inventoryControl.Repository.WarehousesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,7 +30,13 @@ public class WarehouseServices {
     }
 
     public List<Box> listBoxinWarehouses(int id_warehouse) {
-        return boxRepository.findByLocationId(id_warehouse);
+        Optional<Location> location = whRepository.findById((long) id_warehouse);
+        List<Box> listBoxByLocation = boxRepository.findByLocationId(id_warehouse);
+        if(location.isPresent() && !listBoxByLocation.isEmpty()){
+            return listBoxByLocation;
+        }else{
+            return new ArrayList<>();
+        }
     }
 
     public Box createBox(CreateBoxRequest boxRequest){
@@ -41,5 +48,9 @@ public class WarehouseServices {
         }else{
             return null;
         }
+    }
+
+    public Optional<Location> findWhByID(int id_wh) {
+        return whRepository.findById((long)id_wh);
     }
 }
