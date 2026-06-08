@@ -209,8 +209,11 @@ function addBoxCard(box){
     card.id = "box-" + box.id;
     card.innerHTML = `
         <h3>${box.nombre}</h3>
-        <div th:id="|detalleCard-Box-${box.id}|">
-            <p th:text="|Cantidad Total: ${box.cantidadTotal}|"></p>
+        
+    `;
+    card.innerHTML += `
+    <div id="|detalleCard-Box-${box.id}|">
+            <p>Cantidad Total: ${box.cantidadTotal}</p>
         </div>
     `;
 
