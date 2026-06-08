@@ -71,5 +71,15 @@ public class Box {
         this.location = location;
     }
 
+    //reescritos
+    @Override
+    public String toString() {
+        return "Box{" +
+                "cantidadTotal=" + cantidadTotal +
+                ", location=" + location +
+                ", nombre='" + nombre + '\'' +
+                ", id=" + id +
+                '}';
+    }
 }
 

@@ -33,6 +33,11 @@ public class WarehouseServices {
         Optional<Location> location = whRepository.findById((long) id_warehouse);
         List<Box> listBoxByLocation = boxRepository.findByLocationId(id_warehouse);
         if(location.isPresent() && !listBoxByLocation.isEmpty()){
+            for (Box b : listBoxByLocation){
+                if(b.getCantidadTotal() == null){
+                    b.setCantidadTotal(0);
+                }
+            }
             return listBoxByLocation;
         }else{
             return new ArrayList<>();
@@ -44,6 +49,7 @@ public class WarehouseServices {
         if(locationExist.isPresent()){
             Location location = locationExist.get();
             Box box = new Box(boxRequest.getNombreCaja(), location);
+            box.setCantidadTotal(0);
             return boxRepository.save(box);
         }else{
             return null;

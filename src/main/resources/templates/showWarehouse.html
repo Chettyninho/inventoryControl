@@ -18,27 +18,21 @@
             <p>Explore the interface and tell us your experience!!</p>
         </div>
         <div class="showWarehouses" id="warehouseContainer">
-            <div class="warehouseCard" id="card-add-box" onclick="createNewBox()">
-                <h3>Add new Box</h3>
-                <a><img id="image-AddWarehouse" src="/images/add.png"></a>
-            </div>
-            <p th:if="${#lists.isEmpty(boxInWarehouses)}">
-                No existen cajas en este almacén.
-            </p>
-            <table id="condicionalLista" th:if="${not #lists.isEmpty(boxInWarehouses)}">
-                <a th:href="@{/warehouse/contain/{id_wh}(id_wh=${warehouse.id})}" th:each="warehouse : ${warehouses}"
+                <div class="warehouseCard" id="card-add-box" onclick="createNewBox()">
+                    <h3>Add new Box</h3>
+                    <img id="image-AddWarehouse" src="/images/add.png">
+                </div>
+
+                <a th:if="${not #lists.isEmpty(boxInWarehouses)}"
+                   th:each="box : ${boxInWarehouses}"
                    class="warehouseCardLink">
-                    <div class="warehouseCard" th:each="box : ${boxInWarehouses}">
-                        <span>
-                            <h4 th:text="${box.nombre}"></h4>
-                            <h3 th:text=""></h3>
-                        </span>
-                        <!--                <p>Items:-->
-                        <!--                    <span th:text="${box.ciudad}"></span>-->
-                        <!--                </p>-->
+                    <div class="warehouseCard" th:id="|box-${box.id}|">
+                        <h3 th:text ="${box.nombre}" ></h3>
+                        <div th:id="|detalleCard-Box-${box.id}|">
+                            <p th:text="|Cantidad Total: ${box.cantidadTotal}|"></p>
+                        </div>
                     </div>
                 </a>
-            </table>
         </div>
     </div>
 </main>

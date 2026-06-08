@@ -135,7 +135,7 @@ function createNewBox(){
     crearModalNewBox();
 }
 
-function createNewBox(){
+function crearModalNewBox(){
     const modalNewBox = document.createElement("div");
 
     modalNewBox.id = "warehouseModal_newBox";
@@ -183,7 +183,7 @@ async function guardarBox(){
             });
 
             if(!response.ok){
-                throw new Error("Error creando caja");
+                throw new Error("Error creando caja, " + response);
             }else{
                 const box = await response.json();
                 addBoxCard(box);
@@ -200,13 +200,20 @@ async function guardarBox(){
 }
 function addBoxCard(box){
 
+    const containerLink = document.createElement("a")
+    containerLink.classList.add("warehouseCardLink");
     const container =
-        document.getElementById("warehouseContainer");
+    document.getElementById("warehouseContainer");
     const card = document.createElement("div");
     card.classList.add("warehouseCard");
+    card.id = "box-" + box.id;
     card.innerHTML = `
-        <h4>${box.nombre}</h4>
+        <h3>${box.nombre}</h3>
+        <div th:id="|detalleCard-Box-${box.id}|">
+            <p th:text="|Cantidad Total: ${box.cantidadTotal}|"></p>
+        </div>
     `;
 
-    container.appendChild(card);
+    containerLink.appendChild(card);
+    container.appendChild(containerLink);
 }

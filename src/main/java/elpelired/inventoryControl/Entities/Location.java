@@ -1,5 +1,6 @@
 package elpelired.inventoryControl.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
 import java.util.List;
@@ -19,6 +20,7 @@ public class Location {
     private String pais;
 
     @OneToMany(mappedBy = "location")
+    @JsonIgnore
     List<Box> cajas;
 
 

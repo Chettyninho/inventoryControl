@@ -51,6 +51,9 @@ public class WarehouseController {
             }
         }
 
+        for (Box b : boxList){
+            System.out.println(b.toString());
+        }
         return "showWarehouse";
     }
 
